@@ -70,3 +70,5 @@ pip-audit -r requirements.txt --strict
 После проверок GitHub Actions собирает образ, запускает контейнер и проверяет его по HTTP. Когда задание заканчивается, контейнер останавливается. Чтобы повторить запуск у себя, скачайте `calculator-<версия>` из Artifacts, распакуйте ZIP и выполните `docker load -i calculator.tar.gz`. Подставьте тег из вывода команды вместо `calculator:local` в команду docker run.
 
 [Разбор результатов и ошибок первых двух запусков](reports/analysis.md)
+
+Для ручного запуска откройте [Calculator](https://github.com/iHandsFromAss/calculator-devsecops/actions/workflows/ci.yml), нажмите Run workflow, выберите main и подтвердите запуск. Для этого нужны права записи в репозиторий. Новый коммит создавать не требуется.

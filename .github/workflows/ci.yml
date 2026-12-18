@@ -1,5 +1,7 @@
 name: Calculator
-on: push
+on:
+  push:
+  workflow_dispatch:
 permissions:
   contents: read
 
