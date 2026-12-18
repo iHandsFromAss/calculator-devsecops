@@ -1,7 +1,7 @@
 import json
 import operator
 import os
-from decimal import Decimal
+from decimal import Decimal, localcontext
 from http import HTTPStatus
 
 from waitress import serve
@@ -25,11 +25,14 @@ def calculate(data):
     for number in (a, b):
         if not isinstance(number, Decimal) or not number.is_finite():
             raise ValueError
-        if not -100 <= number.adjusted() <= 100:
+        if len(number.as_tuple().digits) > 28 or not -100 <= number.adjusted() <= 100:
             raise ValueError
     if op == "divide" and not b:
         raise ZeroDivisionError
-    return str(OPERATIONS[op](a, b))
+    with localcontext() as context:
+        # Addition may span 200 orders of magnitude plus 28 input digits.
+        context.prec = 28 if op == "divide" else 230
+        return str(OPERATIONS[op](a, b))
 
 
 def unique_fields(pairs):

@@ -17,7 +17,7 @@ def request(body="", path="/calculate", method="POST", media="application/json")
 class CalculatorTest(unittest.TestCase):
     def test_operations(self):
         for op, a, b, expected in [
-            ("add", 0.1, 0.2, "0.3"), ("subtract", 2, 5, "-3"),
+            ("add", 1e30, 1, "1" + "0" * 29 + "1"), ("add", 0.1, 0.2, "0.3"), ("subtract", 2, 5, "-3"),
             ("multiply", -3, -4, "12"), ("divide", 3, 2, "1.5")
         ]:
             with self.subTest(op=op):
@@ -33,7 +33,7 @@ class CalculatorTest(unittest.TestCase):
                      '{"operation":"pow","a":2,"b":3}',
                      '{"operation":"add","a":1,"a":2,"b":3}'] + [
                          '{"operation":"add","a":1,"b":' + value + "}"
-                         for value in ["true", "null", '"1"', "NaN", "1e101", "1e-101"]
+                         for value in ["true", "null", '"1"', "NaN", "12345678901234567890123456789", "1e101", "1e-101"]
                      ]:
             with self.subTest(body=body):
                 self.assertEqual(request(body)[0], 400)

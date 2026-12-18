@@ -36,7 +36,7 @@ jobs:
         run: |
           docker build --pull --build-arg VERSION="$VERSION" -t calculator:"$VERSION" .
           docker run -d --name calc --read-only --cap-drop ALL --security-opt no-new-privileges -p 127.0.0.1:8080:8080 calculator:"$VERSION"
-          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8080/health
+          curl -fsS --retry 10 --retry-all-errors --retry-delay 1 http://127.0.0.1:8080/health
           python tests/smoke.py "$VERSION"
           docker save calculator:"$VERSION" | gzip > calculator.tar.gz
       - uses: actions/upload-artifact@v4
